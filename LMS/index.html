@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart LMS - بيئة التعلم الذكية</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. شاشة تسجيل الدخول -->
+    <div id="login-view" class="view-active">
+        <div class="login-container">
+            <div class="login-branding">
+                <h1><i class="fa-solid fa-graduation-cap"></i> EduSmart</h1>
+                <h3>تسجيل الدخول المنصه</h3>
+                <p>بيئة التعلم الذكية والمتكاملة</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>اسم المستخدم (معلم / طالب)</label>
+                    <input type="text" id="login-username" placeholder="مثال: teacher, student" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="login-password" placeholder="كلمة المرور الافتراضية مطابقة لاسم المستخدم" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+                <div class="login-hints">
+                    <small>يمكن تسجيل الدخول بالحسابات الافتراضية لتجربة النظام، ويمكن للمعلم إضافة طلاب جدد لاحقاً.</small>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. لوحة التحكم والنظام -->
+    <div id="app-view" class="view-hidden">
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-graduation-cap"></i> EduSmart</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <!-- الروابط ستتم إضافتها عبر الـ JavaScript بناءً على صلاحية المستخدم -->
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn btn-outline"><i class="fa-solid fa-arrow-right-from-bracket"></i> تسجيل خروج</button>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-wrapper">
+            <!-- الشريط العلوي -->
+            <header class="topbar">
+                <div class="topbar-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="البحث في المنصة...">
+                </div>
+                <div class="topbar-user">
+                    <div class="user-info">
+                        <span id="current-user-name">اسم المستخدم</span>
+                        <small id="current-user-role">الصلاحية</small>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- منطقة عرض الصفحات (Views Container) -->
+            <div class="content-area" id="dynamic-content">
+                <!-- سيتم ملؤه بواسطة JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- نافذة منبثقة (Modal) عامة -->
+    <div id="app-modal" class="modal view-hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">عنوان النافذة</h3>
+                <button class="close-modal"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- سيتم ملؤه بالـ JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
